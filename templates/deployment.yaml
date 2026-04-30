@@ -3,6 +3,9 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}-backend
   namespace: {{ .Release.Namespace }}
+  annotations:   # ⭐ 여기 추가
+    argocd.argoproj.io/sync-wave: "1"
+
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
